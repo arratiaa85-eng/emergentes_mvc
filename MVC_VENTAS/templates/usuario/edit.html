@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar Usuario</h2>
+<form action="{{ url_for('usuario.edit', id=usuario.id) }}" method="POST">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ usuario.nombre }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" value="{{ usuario.username }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Nueva Password (dejar en blanco para no cambiar)</label>
+        <input type="password" name="password" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Rol</label>
+        <select name="rol" class="form-control">
+            <option value="admin" {% if usuario.rol == 'admin' %}selected{% endif %}>Administrador</option>
+            <option value="vendedor" {% if usuario.rol == 'vendedor' %}selected{% endif %}>Vendedor</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="{{ url_for('usuario.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
